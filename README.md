@@ -60,3 +60,7 @@ Everything below is unimplemented. The types for most of it exist in `packages/e
 
 **Housekeeping**
 - A hosted repo could not be created for this account, so the project exists only locally as a git repo.
+
+## License
+
+[Elastic License 2.0](LICENSE)

@@ -1,7 +1,36 @@
-node_modules
-dist
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+out/
 *.tsbuildinfo
+
+# Runtime data (SQLite databases, recordings)
 data/
+*.sqlite
+*.sqlite-journal
+*.db
+
+# Tests and reports
+coverage/
 test-results/
 playwright-report/
-.vite
+.vite/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
