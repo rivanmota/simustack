@@ -116,6 +116,6 @@ app.all('/*', async (req, reply) => {
 });
 
 const port = Number(process.env.PORT ?? 4000);
-const host = process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1';
+const host = process.env.NODE_ENV === 'production' ? '0.0.0.0' : 'localhost';
 await app.listen({ port, host });
-console.log(`SimuStack running at http://127.0.0.1:${port}`);
+console.log(`SimuStack running at http://localhost:${port}`);
