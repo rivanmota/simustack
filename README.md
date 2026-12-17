@@ -2,6 +2,8 @@
 
 A local API simulation server. Some planned features are not built yet (see "Missing").
 
+![SimuStack UI](docs/screenshot.png)
+
 ## Run
 
 ```bash
