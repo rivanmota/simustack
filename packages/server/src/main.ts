@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import type { ProjectConfig, ServiceConfig, EndpointConfig, ResponseDef, RespondStep } from '@simustack/engine/types';
 
 type Params = Record<string, string>;
-interface Ctx { params: Params; query: Record<string, unknown>; body: unknown; headers: Record<string, unknown>; state: Record<string, unknown>[] }
+interface Ctx { params: Params; query: Record<string, unknown>; body: unknown; headers: Record<string, unknown>; state: Record<string, unknown> }
 
 const sample = fileURLToPath(new URL('./sample-project.json', import.meta.url));
 const config: ProjectConfig = JSON.parse(readFileSync(process.argv[2] ?? sample, 'utf8'));
@@ -108,5 +108,6 @@ app.all('/*', async (req, reply) => {
 });
 
 const port = Number(process.env.PORT ?? 4000);
-await app.listen({ port, host: '127.0.0.1' });
+const host = process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1';
+await app.listen({ port, host });
 console.log(`SimuStack running at http://127.0.0.1:${port}`);
