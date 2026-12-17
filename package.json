@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "build": "npm run build -w @simustack/web && tsc --noEmit -p packages/server",
-    "start": "tsx packages/server/src/main.ts",
+    "start": "node scripts/start.mjs",
     "dev:web": "npm run dev -w @simustack/web"
   },
   "engines": {
