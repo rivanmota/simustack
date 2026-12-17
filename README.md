@@ -1,4 +1,4 @@
-# SimuStack (minimal runnable core)
+# SimuStack
 
 A local API simulation server. Some planned features are not built yet (see "Missing").
 
