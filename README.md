@@ -19,7 +19,9 @@ curl localhost:4000/accounts/me     # literal route wins over /:id
 curl localhost:4000/accounts/42
 ```
 
-Open http://127.0.0.1:4000/ for a list of services and endpoints; `/_simustack/config` returns the loaded config.
+Open http://127.0.0.1:4000/ for the UI (built from `packages/web`; run `npm run build` first). `/services` lists services and endpoints and `/_simustack/config` returns the loaded config.
+
+For UI development run `npm run dev:web` (Vite on :5173).
 
 ## What works
 
@@ -52,7 +54,8 @@ Everything below is unimplemented. The types for most of it exist in `packages/e
 - SQLite persistence and migrations (`node:sqlite` is available), config versioning, project CRUD/duplicate/import/export, control-plane API, WebSocket realtime.
 
 **UI**
-- The entire React/Vite/Tailwind dashboard, React Flow architecture designer, charts. `packages/web` is an empty placeholder.
+- `packages/web` currently contains a **static visual shell only** (toolbar, component palette, React Flow canvas with demo nodes/edges, properties panel). Nodes can be dragged, connected, selected and added from the palette, but all data is hardcoded and none of it is connected to the server or the simulation. Toolbar buttons (Import, Save JSON, Play, Analyze, ...) do nothing; properties are read-only.
+- Still missing: dashboard navigation/pages (Overview, Traces, Logs, Metrics, ...), charts, real architecture editing/validation, live status.
 
 **Example & quality**
 - The Fintech Checkout Simulation (6 services, scenarios, ledger invariants).

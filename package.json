@@ -8,8 +8,9 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "tsc --noEmit -p packages/server",
-    "start": "tsx packages/server/src/main.ts"
+    "build": "npm run build -w @simustack/web && tsc --noEmit -p packages/server",
+    "start": "tsx packages/server/src/main.ts",
+    "dev:web": "npm run dev -w @simustack/web"
   },
   "engines": {
     "node": ">=22.5"

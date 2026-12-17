@@ -1,4 +1,6 @@
 import Fastify from 'fastify';
+import fastifyStatic from '@fastify/static';
+import { existsSync } from 'node:fs';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { ProjectConfig, ServiceConfig, EndpointConfig, ResponseDef, RespondStep } from '@simustack/engine/types';
@@ -57,7 +59,13 @@ app.addContentTypeParser('*', { parseAs: 'string' }, (_r, body, done) => {
   try { done(null, body ? JSON.parse(body as string) : undefined); } catch (e) { done(e as Error); }
 });
 
-app.get('/', async (_req, reply) => {
+const uiDir = fileURLToPath(new URL('../../web/dist/', import.meta.url));
+const hasUi = existsSync(uiDir);
+if (hasUi) await app.register(fastifyStatic, { root: uiDir, prefix: '/ui/' });
+
+app.get('/', async (_req, reply) => (hasUi ? reply.redirect('/ui/') : reply.redirect('/services')));
+
+app.get('/services', async (_req, reply) => {
   reply.type('text/html');
   const rows = config.services.map((s) => `<h3>${s.name} <small>${s.basePath}</small></h3><ul>${s.endpoints.map((e) => `<li><code>${e.method} ${s.basePath}${e.path}</code></li>`).join('')}</ul>`).join('');
   return `<body style="font-family:sans-serif;background:#111;color:#ddd"><h1>SimuStack: ${config.name}</h1>${rows}</body>`;
