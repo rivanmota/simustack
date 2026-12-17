@@ -1,6 +1,6 @@
 # SimuStack (minimal runnable core)
 
-A local API simulation server. This is the bare minimum that runs; most of the platform described in the original brief is **not built yet** (see "Missing").
+A local API simulation server. Some planned features are not built yet (see "Missing").
 
 ## Run
 
