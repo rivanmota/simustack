@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "name": "Accounts demo",
+  "seed": 1,
+  "environments": [{ "id": "dev", "name": "dev", "variables": { "REGION": "local" } }],
+  "activeEnvironmentId": "dev",
+  "dependencies": [], "faults": [], "trafficProfiles": [], "scenarios": [], "testCollections": [], "layout": {},
+  "services": [
+    {
+      "id": "accounts", "name": "Account Service", "kind": "service", "basePath": "/accounts",
+      "latency": { "kind": "fixed", "ms": 20 },
+      "endpoints": [
+        { "id": "create", "method": "POST", "path": "/", "flow": [
+          { "type": "effects", "effects": [{ "op": "create", "collection": "accounts", "value": { "owner": "{{ body.owner }}", "balance": 0, "region": "{{ env.REGION }}" } }] },
+          { "type": "respond", "response": { "status": 201, "body": "{{ result }}" } } ] },
+        { "id": "get", "method": "GET", "path": "/:id", "flow": [
+          { "type": "respond", "response": { "status": 200, "body": { "id": "{{ params.id }}", "note": "fixed example" } } } ] },
+        { "id": "get-special", "method": "GET", "path": "/me", "flow": [
+          { "type": "respond", "response": { "status": 200, "body": { "who": "literal route beats :id" } } } ] }
+      ]
+    }
+  ]
+}

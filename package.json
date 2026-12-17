@@ -1,0 +1,24 @@
+{
+  "name": "simustack",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "SimuStack - local-first advanced API simulation platform",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "tsx packages/server/src/main.ts"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
